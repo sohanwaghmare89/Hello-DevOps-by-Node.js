@@ -1,0 +1,13 @@
+nodejs-devops/
+├── app/                # Node.js application
+│   ├── server.js       # Main application file
+│   ├── package.json    # Dependencies & scripts
+│   └── Dockerfile      # Docker image setup
+├── .gitignore          # Git ignore file
+├── jenkins/            # Jenkins CI/CD pipeline
+│   └── Jenkinsfile     # Jenkins pipeline script
+├── docker-compose.yml  # Docker Compose setup for local dev
+├── kubernetes/         # Kubernetes configuration
+│   ├── deployment.yaml # Deployment configuration
+│   └── service.yaml    # Service configuration
+├── README.md           # Project instructions

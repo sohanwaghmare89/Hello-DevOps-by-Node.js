@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/yourusername/nodejs-devops-app.git'
+            }
+        }
+        stage('Build Docker') {
+            steps {
+                script {
+                    docker.build('nodejs-devops-app')
+                }
+            }
+        }
+        stage('Deploy to Kubernetes') {
+            steps {
+                script {
+                    kubectl apply -f kubernetes/deployment.yaml
+                    kubectl apply -f kubernetes/service.yaml
+                }
+            }
+        }
+    }
+}
